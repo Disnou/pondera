@@ -1,16 +1,59 @@
-# React + Vite
+# 📊 Pondera - Study & Routine Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+[![en](https://img.shields.io/badge/lang-en-red.svg)](#english) [![pt-br](https://img.shields.io/badge/lang-pt--br-green.svg)](#português)
 
-Currently, two official plugins are available:
+<div id="english"></div>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🇺🇸 English
 
-## React Compiler
+**Pondera** is a complete, responsive, and bilingual front-end dashboard built with React. Designed to help students manage their study routines, calculate weighted averages, track time, and visualize their performance.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### ✨ Features
+* **Grade Simulator:** Calculate weighted averages dynamically.
+* **Timetable (Fixed Schedule):** Manage weekly commitments with a conflict-detection algorithm and PDF export.
+* **Focus Mode (Pomodoro):** A built-in timer that rewards users with XP (Gamification) for focused study sessions.
+* **Alerts & Reminders:** A simple, interactive to-do list.
+* **Performance Analytics:** Line charts to track exam evolution using `recharts`.
+* **Local Storage:** All data is saved automatically in the browser.
+* **Bilingual:** Instant toggle between English and Portuguese.
 
-## Expanding the Oxlint configuration
+### 🛠️ Tech Stack
+* **React** (Vite)
+* **Pure CSS** (Responsive & Flexbox/Grid)
+* **Recharts** (Data visualization)
+* **html2canvas & jsPDF** (PDF exporting)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### 🚀 How to Run
+1. Clone this repository: `git clone https://github.com/Disnou/pondera.git`
+2. Install dependencies: `npm install`
+3. Run the local server: `npm run dev`
+
+---
+
+<div id="português"></div>
+
+## 🇧🇷 Português
+
+**Pondera** é um dashboard front-end completo, responsivo e bilíngue construído com React. Desenvolvido para ajudar estudantes a gerenciar suas rotinas de estudos, calcular médias ponderadas, cronometrar o foco e visualizar seu desempenho.
+
+### ✨ Funcionalidades
+* **Simulador de Notas:** Calcula médias ponderadas de forma dinâmica.
+* **Grade Fixa:** Gerencia compromissos semanais com algoritmo de detecção de conflitos de horário e exportação para PDF.
+* **Modo Foco (Pomodoro):** Um cronômetro integrado que recompensa o usuário com XP (Gamificação) por tempo focado.
+* **Avisos e Lembretes:** Uma lista de tarefas interativa.
+* **Desempenho:** Gráficos de linha para rastrear a evolução em simulados usando `recharts`.
+* **Local Storage:** Todos os dados são salvos automaticamente no navegador.
+* **Bilíngue:** Troca instantânea entre Português e Inglês.
+
+### 🛠️ Tecnologias
+* **React** (Vite)
+* **CSS Puro** (Responsivo e Flexbox/Grid)
+* **Recharts** (Visualização de dados)
+* **html2canvas & jsPDF** (Exportação para PDF)
+
+### 🚀 Como Rodar
+1. Clone este repositório: `git clone https://github.com/Disnou/pondera.git`
+2. Instale as dependências: `npm install`
+3. Rode o servidor local: `npm run dev`
+
+4. 
