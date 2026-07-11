@@ -56,4 +56,5 @@
 2. Instale as dependências: `npm install`
 3. Rode o servidor local: `npm run dev`
 
-4. 
+
+ 
