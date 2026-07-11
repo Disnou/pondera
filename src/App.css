@@ -1,0 +1,209 @@
+/* ---------- Reset e Variáveis ---------- */
+:root {
+  --bg: #f4f7f6;
+  --card-bg: #ffffff;
+  --navy: #16223c;
+  --navy-soft: #3a4a6b;
+  --teal: #0e9a86;
+  --teal-dark: #0a7768;
+  --teal-light: #e4f5f2;
+  --border: #e3e8e6;
+  --text: #1c2536;
+  --text-muted: #6d7686;
+  --amber: #d99a3c;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(22,34,60,0.04), 0 12px 32px -12px rgba(22,34,60,0.14);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* Trava a rolagem global da página */
+}
+
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+/* ---------- Layout Principal (A Correção) ---------- */
+.app-container {
+  display: flex;
+  height: 100vh; /* Ocupa exatamente 100% da altura da tela */
+  width: 100%;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  width: 260px;
+  background: var(--navy);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0;
+  flex-shrink: 0; /* Impede a barra lateral de ser esmagada */
+  z-index: 10;
+}
+
+.sidebar-logo {
+  font-weight: 800;
+  font-size: 24px;
+  padding: 0 24px;
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.sidebar-logo::after {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--teal);
+  border-radius: 50%;
+  margin-left: 8px;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 16px;
+}
+
+.nav-item {
+  background: transparent;
+  color: #a0aabf;
+  border: none;
+  text-align: left;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-item:hover { background: rgba(255,255,255,0.05); color: #fff; }
+.nav-item.active { background: var(--teal); color: #fff; font-weight: 600; }
+
+/* ---------- Conteúdo Principal (A Correção) ---------- */
+.main-content {
+  flex: 1; /* Ocupa dinamicamente o espaço restante */
+  min-width: 0; /* A REGRA MÁGICA: Impede o conteúdo de vazar a tela */
+  padding: 40px;
+  overflow-y: auto; /* Apenas o conteúdo rola para baixo */
+  background: var(--bg);
+}
+
+.view-header { margin-bottom: 32px; }
+.view-header h1 { margin: 0 0 8px; font-size: 28px; color: var(--navy); }
+.view-header p { margin: 0; color: var(--text-muted); }
+
+/* ---------- Cards e Botões ---------- */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  padding: 24px;
+  margin-bottom: 24px;
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-primary:hover { background: var(--teal-dark); }
+
+input[type="text"], input[type="number"] {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+  background: #fbfcfc;
+  color: var(--navy);
+  outline: none;
+  width: 100%;
+}
+input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-light); }
+
+/* ---------- Simulador ---------- */
+.split-grid { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 24px; 
+}
+.subject-row { 
+  display: grid; 
+  grid-template-columns: 1fr 70px 70px 40px; 
+  gap: 12px; 
+  margin-bottom: 12px; 
+  align-items: center;
+}
+.remove-btn {
+  background: #fff0f0;
+  color: #e74c3c;
+  border: none;
+  border-radius: 8px;
+  height: 100%;
+  font-size: 18px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.remove-btn:hover { background: #e74c3c; color: white; }
+.add-btn { background: transparent; border: 1px dashed var(--teal); color: var(--teal); margin-bottom: 16px; }
+.add-btn:hover { background: var(--teal-light); }
+
+.week-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 16px; }
+.day-col { background: #fbfcfc; border: 1px solid var(--border); border-radius: 8px; padding: 8px; min-height: 100px; display: flex; flex-direction: column; gap: 6px; }
+.tag { border-radius: 6px; padding: 6px 4px; font-size: 11px; font-weight: 600; color: #fff; text-align: center; }
+
+/* ---------- Foco ---------- */
+.timer-display { font-size: 80px; font-weight: 800; color: var(--navy); text-align: center; margin: 20px 0; }
+.timer-controls { display: flex; justify-content: center; gap: 16px; }
+.time-config { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 20px; }
+
+/* ---------- Avisos ---------- */
+.todo-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.todo-item { display: flex; align-items: center; gap: 12px; background: #fbfcfc; padding: 12px; border: 1px solid var(--border); border-radius: 8px;}
+.todo-item input[type="checkbox"] { transform: scale(1.2); cursor: pointer; margin: 0;}
+.todo-item.done span { text-decoration: line-through; color: var(--text-muted); }
+
+/* ---------- Grade Fixa ---------- */
+.timetable { 
+  width: 100%; 
+  border-collapse: collapse; 
+  margin-top: 16px; 
+  table-layout: fixed; /* Força colunas do mesmo tamanho e não quebra a tela */
+}
+.timetable th, .timetable td { border: 1px solid var(--border); padding: 8px; text-align: center; font-size: 14px;}
+.timetable th { background: var(--bg); color: var(--navy-soft); padding: 16px;}
+.timetable input { border: none; background: transparent; text-align: center; padding: 8px; width: 100%; font-weight: 500; }
+.timetable input:focus { background: #fff; border-radius: 4px; }
+
+/* ---------- Responsividade ---------- */
+@media (max-width: 1100px) {
+  .split-grid { grid-template-columns: 1fr; } /* Quebra as colunas do simulador em telas médias */
+}
+
+@media (max-width: 768px) {
+  .app-container { flex-direction: column; }
+  .sidebar { width: 100%; padding: 16px; flex-direction: column; align-items: center; }
+  .nav-menu { flex-direction: row; flex-wrap: wrap; justify-content: center; width: 100%; }
+  .main-content { padding: 20px 16px; width: 100%; }
+  
+  /* Permite rolagem horizontal APENAS na tabela de horários, sem quebrar o site */
+  .card { overflow-x: auto; }
+  .timetable { min-width: 600px; }
+}
